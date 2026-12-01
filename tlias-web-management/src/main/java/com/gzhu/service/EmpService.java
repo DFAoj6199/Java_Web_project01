@@ -1,0 +1,13 @@
+package com.gzhu.service;
+
+import com.gzhu.pojo.Emp;
+import com.gzhu.pojo.EmpStringQuery;
+import com.gzhu.pojo.ResultPage;
+
+import java.util.List;
+
+public interface EmpService {
+    ResultPage<Emp> page(EmpStringQuery empStringQuery);
+
+    void save(Emp emp);
+}

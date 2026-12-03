@@ -1,6 +1,8 @@
 package com.gzhu.mapper;
 
 import com.gzhu.pojo.Clazz;
+import com.gzhu.pojo.ClazzQueryString;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -17,4 +19,16 @@ public interface ClazzMapper {
     @Select("select id, name, room, begin_date, end_date, master_id, subject, create_time, update_time from clazz")
     List<Clazz> findAll();
 
+    List<Clazz> clazzList(ClazzQueryString clazzQueryString);
+
+    @Delete("delete from clazz where id = #{id}")
+    void deleteById(Integer id);
+
+    @Select("select * from clazz where id = #{id}")
+    Clazz getById(Integer id);
+
+    void updateClazz(Clazz clazz);
+
+    @Select("select exists(select 1 from stu where id = #{id})")
+    boolean checkExist(Integer id);
 }

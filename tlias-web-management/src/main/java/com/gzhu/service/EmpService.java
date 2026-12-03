@@ -10,4 +10,12 @@ public interface EmpService {
     ResultPage<Emp> page(EmpStringQuery empStringQuery);
 
     void save(Emp emp);
+
+    void deleteByIds(List<Integer> ids);
+
+    Emp getById(Integer id);
+
+    void update(Emp emp);
+
+    List<Emp> findAll();
 }

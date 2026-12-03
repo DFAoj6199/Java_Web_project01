@@ -7,6 +7,11 @@ spring:
     url: jdbc:mysql://localhost:3306/tlias
     username: root
     password: 1234
+  servlet:
+    multipart:
+      #设置文件最大大小
+      max-file-size: 100MB
+      max-request-size: 1000MB
 
 mybatis:
   configuration:
@@ -16,3 +21,8 @@ mybatis:
 logging:
   level:
     org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+aliyun:
+  oss:
+    region: cn-beijing
+    bucket: dfaoj-java-web

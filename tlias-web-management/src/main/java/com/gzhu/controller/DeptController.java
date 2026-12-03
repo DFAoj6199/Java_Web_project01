@@ -54,7 +54,7 @@ public class DeptController {
     public Result deleteByID(Integer id) {
         deptService.deleteByID(id);
         log.info("删除部门ID为：{}", id); // 等价于 log.info("删除部门ID为：" + id);
-        return Result.success(id + "");
+        return Result.success();
     }
 
     /**

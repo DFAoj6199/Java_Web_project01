@@ -1,7 +1,9 @@
 package com.gzhu.service.Impl;
 
+import com.gzhu.exception.CannotDeleteDeptException;
 import com.gzhu.mapper.DeptMapper;
 import com.gzhu.pojo.Dept;
+import com.gzhu.pojo.Emp;
 import com.gzhu.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,9 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public void deleteByID(Integer id) {
+        if (deptMapper.checkExists(id)) {
+            throw new CannotDeleteDeptException("此部门存在员工，无法删除");
+        }
         deptMapper.deleteByID(id);
     }
 

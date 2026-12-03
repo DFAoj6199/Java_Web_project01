@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RequestMapping("/emps")
 @Slf4j
 @RestController
@@ -29,5 +31,45 @@ public class EmpController {
         log.info("添加员工:{}", emp);
         empService.save(emp);
         return Result.success();
+    }
+
+    /**
+     * 批量删除员工
+     */
+    @DeleteMapping
+    public Result delete(@RequestParam List<Integer> ids) {
+        log.info("删除员工{}", ids);
+        empService.deleteByIds(ids);
+        return Result.success();
+    }
+
+    /**
+     * 查询回显
+     */
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id) {
+        log.info("查询回显：{}", id);
+        Emp emp = empService.getById(id);
+        return Result.success(emp);
+    }
+
+    /**
+     * 更新信息
+     */
+    @PutMapping
+    public Result update(@RequestBody Emp emp) {
+        log.info("更新信息：{}", emp);
+        empService.update(emp);
+        return Result.success();
+    }
+
+    /**
+     * 查询全部员工
+     */
+    @GetMapping("/list")
+    public Result findAll() {
+        log.info("查询全部员工");
+        List<Emp> list = empService.findAll();
+        return Result.success(list);
     }
 }

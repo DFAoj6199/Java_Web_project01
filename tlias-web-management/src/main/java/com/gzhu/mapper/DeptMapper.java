@@ -1,6 +1,7 @@
 package com.gzhu.mapper;
 
 import com.gzhu.pojo.Dept;
+import com.gzhu.pojo.Emp;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -34,4 +35,8 @@ public interface DeptMapper {
 
     @Update("update dept set name = #{name}, update_time = #{updateTime} where id = #{id}")
     void updateByID(Dept dept);
+
+
+    @Select("select exists(select 1 from emp where id = #{id})")
+    boolean checkExists(Integer id);
 }

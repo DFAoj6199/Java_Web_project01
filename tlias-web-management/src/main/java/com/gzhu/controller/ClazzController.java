@@ -1,5 +1,6 @@
 package com.gzhu.controller;
 
+import com.gzhu.anno.Log;
 import com.gzhu.pojo.Clazz;
 import com.gzhu.pojo.ClazzQueryString;
 import com.gzhu.pojo.Result;
@@ -23,6 +24,7 @@ public class ClazzController {
     /**
      * 添加班级
      */
+    @Log
     @PostMapping
     public Result addClazz(@RequestBody Clazz clazz) {
         log.info("添加班级{}，{}教室", clazz.getName(), clazz.getRoom());
@@ -50,6 +52,7 @@ public class ClazzController {
     /**
      * 删除班级
      */
+    @Log
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id) {
         log.info("删除班级：{}", id);
@@ -70,6 +73,7 @@ public class ClazzController {
     /**
      * 更新班级数据
      */
+    @Log
     @PutMapping
     public Result update(@RequestBody Clazz clazz) {
         log.info("修改班级：{}", clazz);

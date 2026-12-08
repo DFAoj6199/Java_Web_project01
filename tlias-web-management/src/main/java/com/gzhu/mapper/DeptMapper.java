@@ -37,6 +37,6 @@ public interface DeptMapper {
     void updateByID(Dept dept);
 
 
-    @Select("select exists(select 1 from emp where id = #{id})")
+    @Select("select exists(select 1 from emp where dept_id = #{id})")
     boolean checkExists(Integer id);
 }

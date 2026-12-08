@@ -1,5 +1,6 @@
 package com.gzhu.controller;
 
+import com.gzhu.anno.Log;
 import com.gzhu.pojo.Dept;
 import com.gzhu.pojo.Result;
 import com.gzhu.service.DeptService;
@@ -50,6 +51,7 @@ public class DeptController {
     /**
      * 方式三：当传来的参数名与参数列表中参数名相同时，可以省略@RequestParama注解(推荐)
      */
+    @Log
     @DeleteMapping
     public Result deleteByID(Integer id) {
         deptService.deleteByID(id);
@@ -61,6 +63,7 @@ public class DeptController {
      * 接收 json 请求：使用 @RequestBody 注解, 需要参数与接收类中有相同名字的属性
      * POST(增) 与 PUT(改) 请求
      */
+    @Log
     @PostMapping
     public Result add(@RequestBody Dept dept) {
         deptService.add(dept);
@@ -81,6 +84,7 @@ public class DeptController {
     /**
      * 根据 id 修改数据，接收 name 参数
      */
+    @Log
     @PutMapping
     public Result updateByID(@RequestBody Dept dept) {
         deptService.updateByID(dept);

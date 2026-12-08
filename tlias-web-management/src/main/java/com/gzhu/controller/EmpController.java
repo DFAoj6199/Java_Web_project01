@@ -1,5 +1,6 @@
 package com.gzhu.controller;
 
+import com.gzhu.anno.Log;
 import com.gzhu.pojo.Emp;
 import com.gzhu.pojo.EmpStringQuery;
 import com.gzhu.pojo.Result;
@@ -26,6 +27,7 @@ public class EmpController {
         return Result.success(rows);
     }
 
+    @Log
     @PostMapping
     public Result save(@RequestBody Emp emp) {
         log.info("添加员工:{}", emp);
@@ -36,6 +38,7 @@ public class EmpController {
     /**
      * 批量删除员工
      */
+    @Log
     @DeleteMapping
     public Result delete(@RequestParam List<Integer> ids) {
         log.info("删除员工{}", ids);
@@ -56,6 +59,7 @@ public class EmpController {
     /**
      * 更新信息
      */
+    @Log
     @PutMapping
     public Result update(@RequestBody Emp emp) {
         log.info("更新信息：{}", emp);

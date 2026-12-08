@@ -6,6 +6,7 @@ import com.gzhu.mapper.EmpExprMapper;
 import com.gzhu.mapper.EmpMapper;
 import com.gzhu.pojo.*;
 import com.gzhu.service.EmpService;
+import com.gzhu.utils.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +14,9 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class EmpServiceImpl implements EmpService {
@@ -24,8 +27,6 @@ public class EmpServiceImpl implements EmpService {
     @Autowired
     private EmpExprMapper empExprMapper;
 
-    @Autowired
-    private EmpLogServiceImpl empLogService;
 
 //    @Override
 //    public ResultPage<Emp> page(Integer page, Integer pageSize) {
@@ -54,7 +55,6 @@ public class EmpServiceImpl implements EmpService {
     @Transactional(rollbackFor = {Exception.class}) // 无论什么异常都会rollback，原本是只会回滚运行时异常
     @Override
     public void save(Emp emp) {
-        try {
             // 1.保存基础信息
             emp.setCreateTime(LocalDateTime.now());
             emp.setUpdateTime(LocalDateTime.now());
@@ -71,10 +71,6 @@ public class EmpServiceImpl implements EmpService {
                 });
                 empExprMapper.insertBatch(exprList);
             }
-        } finally {
-            EmpLog empLog = new EmpLog(null, LocalDateTime.now(), "添加员工:" + emp);
-            empLogService.insertLog(empLog);
-        }
     }
 
     /**
@@ -119,5 +115,18 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public List<Emp> findAll() {
         return empMapper.findAll();
+    }
+
+    @Override
+    public LoginInfo login(Emp emp) {
+        Emp e = empMapper.findByUsernameAndPassword(emp);
+        if (e != null) {
+            Map<String, Object> claims = new HashMap<>();
+            claims.put("id", e.getId());
+            claims.put("username", e.getUsername());
+            String token = JwtUtil.generateJwt(claims);
+            return new LoginInfo(e.getId(), e.getUsername(), e.getName(), token);
+        }
+        return null;
     }
 }

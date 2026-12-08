@@ -29,6 +29,6 @@ public interface ClazzMapper {
 
     void updateClazz(Clazz clazz);
 
-    @Select("select exists(select 1 from stu where id = #{id})")
+    @Select("select exists(select 1 from stu where clazz_id = #{id})")
     boolean checkExist(Integer id);
 }
